@@ -3,130 +3,405 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Fit Evolução</title>
 
 <style>
+:root {
+  --bg: #0c0d0f;
+  --card: #181a1e;
+  --lime: #bef264;
+  --text: #f5f5f5;
+  --muted: #9699a2;
+  --border: #292b30;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #101010;
-  color: white;
-  font-family: -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 main {
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
-  padding: 25px 20px 110px;
+  padding: calc(24px + env(safe-area-inset-top)) 22px 120px;
 }
 
-h1 { color: #a3e635; }
-h2 { margin-top: 25px; }
-p { color: #a1a1aa; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -1.3px;
+}
+
+.brand span { color: var(--lime); }
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: var(--lime);
+  color: #101210;
+  display: grid;
+  place-items: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h2 {
+  font-size: 24px;
+  letter-spacing: -.8px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 17px;
+  letter-spacing: -.3px;
+  margin-bottom: 10px;
+}
+
+p, .muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,#262d20 0%,#151b15 65%,#111311);
+  border: 1px solid #343e2d;
+  border-radius: 26px;
+  padding: 28px 24px;
+  margin: 23px 0 30px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 35px solid rgba(190,242,100,.08);
+  border-radius: 50%;
+  right: -90px;
+  top: -68px;
+  pointer-events: none;
+}
+
+.hero h1 {
+  max-width: 260px;
+  font-size: 34px;
+  line-height: 1.06;
+  letter-spacing: -1.8px;
+  margin-bottom: 13px;
+}
+
+.hero h1 span { color: var(--lime); }
+
+.hero p { max-width: 240px; }
+
+.hero button {
+  position: relative;
+  z-index: 1;
+  background: var(--lime);
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 20px;
+  margin-top: 24px;
+  color: #111;
+  font-weight: 750;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 14px;
+}
+
+.section-title h2 { margin: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
 
 .card {
-  background: #1d1d1d;
-  border: 1px solid #303030;
-  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
   padding: 20px;
   margin: 12px 0;
 }
 
-.stats {
+.stats .card { margin: 0; }
+
+.stat-icon {
+  width: 41px;
+  height: 41px;
+  border-radius: 13px;
+  color: var(--lime);
+  background: #292f23;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  place-items: center;
+  margin-bottom: 25px;
 }
 
 .value {
-  font-size: 30px;
-  font-weight: bold;
-  color: #a3e635;
+  font-size: 35px;
+  font-weight: 760;
+  letter-spacing: -1.7px;
+  margin: 5px 0;
+  font-variant-numeric: tabular-nums;
 }
 
-.action {
-  background: #a3e635;
-  color: #101010;
-  border: none;
-  border-radius: 12px;
-  padding: 16px;
-  width: 100%;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  background: #181818;
-  border-top: 1px solid #303030;
-  display: flex;
-  justify-content: space-around;
-  padding: 15px 0 calc(15px + env(safe-area-inset-bottom));
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: #a1a1aa;
+.value small {
   font-size: 13px;
-  cursor: pointer;
+  color: var(--muted);
 }
 
-nav button span {
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  color: white;
+  text-align: left;
+}
+
+.shortcut .stat-icon {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.shortcut .content { flex: 1; }
+
+.shortcut strong {
   display: block;
-  font-size: 23px;
+  font-size: 15px;
   margin-bottom: 5px;
 }
 
-nav button.active { color: #a3e635; }
+.action {
+  background: var(--lime);
+  border: none;
+  color: #111;
+  padding: 15px 18px;
+  border-radius: 13px;
+  font-weight: 750;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button:active { transform: scale(.98); }
+button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  background: rgba(18,19,22,.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 12px 10px calc(14px + env(safe-area-inset-bottom));
+}
+
+nav button {
+  color: #858993;
+  background: none;
+  border: none;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+nav button.active { color: var(--lime); }
+
 .page { display: none; }
-.page.active { display: block; }
+.page.active {
+  display: block;
+  animation: entrada .25s ease;
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.active { animation: none; }
+  button:active { transform: none; }
+}
 </style>
 </head>
 
 <body>
 
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M3 10l9-7 9 7v11H3z"/>
+    <path d="M9 21v-8h6v8"/>
+  </symbol>
+
+  <symbol id="i-gym" viewBox="0 0 24 24">
+    <path d="M6 4v16M18 4v16M3 8v8M21 8v8M6 12h12"/>
+  </symbol>
+
+  <symbol id="i-food" viewBox="0 0 24 24">
+    <path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 3c-5 3-5 10 0 10zM20 13v8"/>
+  </symbol>
+
+  <symbol id="i-chart" viewBox="0 0 24 24">
+    <path d="M3 3v18h18M7 16l5-6 4 3 5-8"/>
+  </symbol>
+
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M9 6l6 6-6 6"/>
+  </symbol>
+
+  <symbol id="i-bolt" viewBox="0 0 24 24">
+    <path d="M13 2L4 14h7l-1 8 10-12h-8z"/>
+  </symbol>
+</svg>
+
 <main>
 
-<h1>FIT EVOLUÇÃO</h1>
+<header>
+  <div class="brand">fit<span>evolução.</span></div>
+  <div class="logo">
+    <svg class="icon"><use href="#i-bolt"/></svg>
+  </div>
+</header>
 
 <section id="inicio" class="page active">
-  <h2>Olá! 👋</h2>
+
+  <h2>Seu desempenho</h2>
   <p id="data"></p>
 
+  <div class="hero">
+    <h1>Sua melhor<br><span>versão.</span></h1>
+    <p>Registre seus treinos e acompanhe sua evolução.</p>
+
+    <button onclick="abrir('treinos')">
+      Iniciar treino
+      <svg class="icon"><use href="#i-arrow"/></svg>
+    </button>
+  </div>
+
+  <div class="section-title">
+    <h2>Visão geral</h2>
+  </div>
+
   <div class="stats">
+
     <div class="card">
-      <p>Treinos feitos</p>
+      <div class="stat-icon">
+        <svg class="icon"><use href="#i-gym"/></svg>
+      </div>
+      <p>Treinos realizados</p>
       <div class="value">0</div>
+      <p>Total registrado</p>
     </div>
 
     <div class="card">
-      <p>Calorias consumidas</p>
+      <div class="stat-icon">
+        <svg class="icon"><use href="#i-food"/></svg>
+      </div>
+      <p>Calorias de hoje</p>
       <div class="value">0</div>
-      <p>kcal hoje</p>
+      <p>kcal registradas</p>
     </div>
+
   </div>
 
-  <div class="card">
-    <h3>Seu treino</h3>
-    <p>Acompanhe seus exercícios e seu desempenho.</p>
-    <button class="action" onclick="abrir('treinos')">
-      Acessar treinos
-    </button>
+  <div class="section-title">
+    <h2>Acesso rápido</h2>
   </div>
 
-  <div class="card">
-    <h3>Sua alimentação</h3>
-    <p>Registre suas refeições diariamente.</p>
-    <button class="action" onclick="abrir('nutricao')">
-      Acessar nutrição
-    </button>
-  </div>
+  <button class="card shortcut" onclick="abrir('treinos')">
+    <div class="stat-icon">
+      <svg class="icon"><use href="#i-gym"/></svg>
+    </div>
+
+    <div class="content">
+      <strong>Meus treinos</strong>
+      <p>Exercícios, cargas e histórico</p>
+    </div>
+
+    <svg class="icon"><use href="#i-arrow"/></svg>
+  </button>
+
+  <button class="card shortcut" onclick="abrir('nutricao')">
+    <div class="stat-icon">
+      <svg class="icon"><use href="#i-food"/></svg>
+    </div>
+
+    <div class="content">
+      <strong>Diário alimentar</strong>
+      <p>Refeições e informações nutricionais</p>
+    </div>
+
+    <svg class="icon"><use href="#i-arrow"/></svg>
+  </button>
+
+  <button class="card shortcut" onclick="abrir('evolucao')">
+    <div class="stat-icon">
+      <svg class="icon"><use href="#i-chart"/></svg>
+    </div>
+
+    <div class="content">
+      <strong>Minha evolução</strong>
+      <p>Acompanhe seu progresso</p>
+    </div>
+
+    <svg class="icon"><use href="#i-arrow"/></svg>
+  </button>
+
 </section>
 
 <section id="treinos" class="page">
@@ -137,7 +412,7 @@ nav button.active { color: #a3e635; }
 </section>
 
 <section id="nutricao" class="page">
-  <h2>Minha alimentação</h2>
+  <h2>Diário alimentar</h2>
   <div class="card">
     <p>Nenhuma refeição registrada hoje.</p>
   </div>
@@ -146,29 +421,34 @@ nav button.active { color: #a3e635; }
 <section id="evolucao" class="page">
   <h2>Minha evolução</h2>
   <div class="card">
-    <p>Seus dados de evolução aparecerão aqui.</p>
+    <p>Seus dados de desempenho aparecerão aqui.</p>
   </div>
 </section>
 
 </main>
 
-<nav>
-  <button data-page="inicio" class="active"
-    onclick="abrir('inicio')">
-    <span>🏠</span>Início
+<nav aria-label="Menu principal">
+
+  <button data-page="inicio" class="active" onclick="abrir('inicio')">
+    <svg class="icon"><use href="#i-home"/></svg>
+    Início
   </button>
 
   <button data-page="treinos" onclick="abrir('treinos')">
-    <span>🏋️</span>Treinos
+    <svg class="icon"><use href="#i-gym"/></svg>
+    Treinos
   </button>
 
   <button data-page="nutricao" onclick="abrir('nutricao')">
-    <span>🥗</span>Nutrição
+    <svg class="icon"><use href="#i-food"/></svg>
+    Nutrição
   </button>
 
   <button data-page="evolucao" onclick="abrir('evolucao')">
-    <span>📈</span>Evolução
+    <svg class="icon"><use href="#i-chart"/></svg>
+    Evolução
   </button>
+
 </nav>
 
 <script>
@@ -178,18 +458,26 @@ function abrir(pagina) {
   });
 
   document.querySelectorAll('nav button').forEach(item => {
-    item.classList.toggle('active', item.dataset.page === pagina);
+    const ativo = item.dataset.page === pagina;
+    item.classList.toggle('active', ativo);
+    if (ativo) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
   });
+
+  window.scrollTo(0, 0);
 }
 
 document.getElementById('data').textContent =
   new Date().toLocaleDateString('pt-BR', {
     weekday: 'long',
     day: 'numeric',
-    month: 'long',
-    year: 'numeric'
+    month: 'long'
   });
+
+abrir('inicio');
 </script>
+
+<script src="treinos.js"></script>
 
 </body>
 </html>
