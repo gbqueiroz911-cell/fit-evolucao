@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Fit Evolução</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: -apple-system, Arial, sans-serif;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 25px 20px 110px;
+}
+
+h1 { color: #a3e635; }
+h2 { margin-top: 25px; }
+p { color: #a1a1aa; }
+
+.card {
+  background: #1d1d1d;
+  border: 1px solid #303030;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 12px 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.value {
+  font-size: 30px;
+  font-weight: bold;
+  color: #a3e635;
+}
+
+.action {
+  background: #a3e635;
+  color: #101010;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #181818;
+  border-top: 1px solid #303030;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 0 calc(15px + env(safe-area-inset-bottom));
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #a1a1aa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+nav button span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+nav button.active { color: #a3e635; }
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+
+<body>
+
+<main>
+
+<h1>FIT EVOLUÇÃO</h1>
+
+<section id="inicio" class="page active">
+  <h2>Olá! 👋</h2>
+  <p id="data"></p>
+
+  <div class="stats">
+    <div class="card">
+      <p>Treinos feitos</p>
+      <div class="value">0</div>
+    </div>
+
+    <div class="card">
+      <p>Calorias consumidas</p>
+      <div class="value">0</div>
+      <p>kcal hoje</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Seu treino</h3>
+    <p>Acompanhe seus exercícios e seu desempenho.</p>
+    <button class="action" onclick="abrir('treinos')">
+      Acessar treinos
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Sua alimentação</h3>
+    <p>Registre suas refeições diariamente.</p>
+    <button class="action" onclick="abrir('nutricao')">
+      Acessar nutrição
+    </button>
+  </div>
+</section>
+
+<section id="treinos" class="page">
+  <h2>Meus treinos</h2>
+  <div class="card">
+    <p>Nenhum treino registrado.</p>
+  </div>
+</section>
+
+<section id="nutricao" class="page">
+  <h2>Minha alimentação</h2>
+  <div class="card">
+    <p>Nenhuma refeição registrada hoje.</p>
+  </div>
+</section>
+
+<section id="evolucao" class="page">
+  <h2>Minha evolução</h2>
+  <div class="card">
+    <p>Seus dados de evolução aparecerão aqui.</p>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button data-page="inicio" class="active"
+    onclick="abrir('inicio')">
+    <span>🏠</span>Início
+  </button>
+
+  <button data-page="treinos" onclick="abrir('treinos')">
+    <span>🏋️</span>Treinos
+  </button>
+
+  <button data-page="nutricao" onclick="abrir('nutricao')">
+    <span>🥗</span>Nutrição
+  </button>
+
+  <button data-page="evolucao" onclick="abrir('evolucao')">
+    <span>📈</span>Evolução
+  </button>
+</nav>
+
+<script>
+function abrir(pagina) {
+  document.querySelectorAll('.page').forEach(item => {
+    item.classList.toggle('active', item.id === pagina);
+  });
+
+  document.querySelectorAll('nav button').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === pagina);
+  });
+}
+
+document.getElementById('data').textContent =
+  new Date().toLocaleDateString('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+</script>
+
+</body>
+</html>
